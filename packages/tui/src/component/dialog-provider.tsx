@@ -366,7 +366,6 @@ function ApiMethod(props: ApiMethodProps) {
     <DialogPrompt
       title={props.title}
       placeholder="API key"
-      masked
       description={
         {
           opencode: (
@@ -394,13 +393,12 @@ function ApiMethod(props: ApiMethodProps) {
         }[props.providerID] ?? undefined
       }
       onConfirm={async (value) => {
-        const trimmed = value.trim()
-        if (!trimmed) return
+        if (!value) return
         await sdk.client.auth.set({
           providerID: props.providerID,
           auth: {
             type: "api",
-            key: trimmed,
+            key: value,
             ...(props.metadata ? { metadata: props.metadata } : {}),
           },
         })
